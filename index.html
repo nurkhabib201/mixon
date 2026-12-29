@@ -10,8 +10,47 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/auth.css">
 </head>
 <body>
+<div id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <div class="auth-head">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg></span>
+      <div>
+        <h1 id="authTitle">Mixon Studio</h1>
+        <p>Masuk sebagai Client atau Admin untuk mengakses studio</p>
+      </div>
+    </div>
+    <div class="auth-tabs" role="tablist">
+      <button type="button" id="authTabLogin" class="active">Masuk</button>
+      <button type="button" id="authTabReg">Daftar Client</button>
+    </div>
+    <div id="authError" class="auth-err"></div>
+    <form id="authForm">
+      <div class="auth-field" id="authNameWrap" style="display:none">
+        <label for="authName">Nama Lengkap</label>
+        <input id="authName" type="text" placeholder="Nama Anda">
+      </div>
+      <div class="auth-field">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" required placeholder="email@contoh.com">
+      </div>
+      <div class="auth-field">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" required placeholder="Minimal 6 karakter">
+      </div>
+      <button type="submit" class="primary auth-submit" id="authSubmitBtn">Masuk ke Studio</button>
+    </form>
+    <details class="auth-srv">
+      <summary>Pengaturan Server API (untuk Mobile/LAN)</summary>
+      <div class="auth-field" style="margin-top:8px;margin-bottom:0">
+        <label for="authApiUrl">URL API Server</label>
+        <input id="authApiUrl" type="url" placeholder="http://192.168.1.4/Mixon/api">
+      </div>
+    </details>
+  </div>
+</div>
 <div class="app">
 <header class="topbar">
   <div class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg></span><span>Pengolah Musik<small>STUDIO AUDIO</small></span></div>
@@ -23,6 +62,9 @@
   <button type="button" class="topbtn" id="redoBtn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled><svg class="ic" viewBox="0 0 24 24"><path d="m16 5 4 4-4 4"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
   <button type="button" id="projectBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="hide-m">Proyek</span></button>
   <button type="button" class="primary" id="topExport"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>Export</button>
+  <span class="auth-user-pill" title="Akun aktif"><span class="auth-name" id="authUserName">User</span><span class="auth-role" id="authUserRole">Client</span></span>
+  <a class="topbtn" id="authAdminLink" href="admin/" target="_blank" style="display:none;padding:9px 12px;border:1px solid var(--line);border-radius:12px;font-size:.82rem;font-weight:700">Admin</a>
+  <button type="button" id="authLogoutBtn" title="Keluar akun" style="min-height:38px;padding:7px 12px;font-size:.82rem">Keluar</button>
 </header>
 
 <div class="modebar">
@@ -946,5 +988,6 @@
 <script src="js/12-pro-video-caption.js"></script>
 <script src="js/13-image-crop.js"></script>
 <script src="js/14-direct-cut.js"></script>
+<script src="js/15-auth-gate.js"></script>
 </body>
 </html>
