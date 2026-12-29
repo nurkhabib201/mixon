@@ -38,7 +38,7 @@ body.auth-ready #authGate{display:none}
   background:rgba(7,8,18,.82);backdrop-filter:blur(12px);
 }
 .lib-card{
-  width:100%;max-width:560px;max-height:85dvh;display:flex;flex-direction:column;gap:12px;
+  width:100%;max-width:720px;max-height:86dvh;display:flex;flex-direction:column;gap:12px;
   background:rgba(20,22,44,.97);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px;
   box-shadow:0 24px 60px rgba(0,0,0,.6);
 }
@@ -49,13 +49,31 @@ body.auth-ready #authGate{display:none}
 .lib-tabs button.active{background:var(--grad);border:none;color:#fff}
 .lib-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #libStatus{margin:0;font-size:.82rem}
-.lib-list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;min-height:120px;padding-right:2px}
-.lib-item{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;
+.lib-list{
+  overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+  gap:10px;min-height:140px;padding-right:2px;align-content:start;
 }
-.lib-meta{min-width:0;flex:1}
-.lib-name{font-weight:700;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lib-sub{font-size:.74rem;color:var(--muted);margin-top:2px}
-.lib-acts{display:flex;gap:6px;flex:0 0 auto}
-.lib-acts button{min-height:34px;padding:5px 11px;font-size:.8rem;border-radius:10px}
+.lib-item{
+  display:flex;flex-direction:column;gap:8px;overflow:hidden;
+  background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:8px;
+}
+.lib-preview{
+  position:relative;width:100%;aspect-ratio:16/10;border-radius:10px;overflow:hidden;
+  background:linear-gradient(145deg,rgba(124,92,255,.22),rgba(25,211,197,.14));
+  display:flex;align-items:center;justify-content:center;
+}
+.lib-preview img,.lib-preview video{width:100%;height:100%;object-fit:cover;display:block}
+.lib-preview .lib-badge{
+  position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:999px;
+  background:rgba(7,8,18,.78);border:1px solid rgba(255,255,255,.18);
+  font-size:.66rem;font-weight:800;letter-spacing:.04em;color:#fff;
+}
+.lib-preview .lib-audio-btn{
+  width:42px;height:42px;min-height:42px;border-radius:50%;padding:0;
+  background:var(--grad);border:none;color:#fff;box-shadow:0 6px 18px rgba(96,110,255,.45);
+}
+.lib-meta{min-width:0}
+.lib-name{font-weight:700;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-sub{font-size:.72rem;color:var(--muted);margin-top:2px}
+.lib-acts{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:auto}
+.lib-acts button{min-height:34px;padding:5px 10px;font-size:.78rem;border-radius:10px}

@@ -32,6 +32,33 @@
 
   var activeFilter = "all";
   var skipAutoUpload = false;
+  var previewUrls = [];
+  var previewAudio = null;
+  var previewAudioBtn = null;
+
+  function clearPreviews() {
+    if (previewAudio) {
+      previewAudio.pause();
+      previewAudio = null;
+    }
+    previewAudioBtn = null;
+    while (previewUrls.length) {
+      URL.revokeObjectURL(previewUrls.pop());
+    }
+  }
+
+  async function fetchBlobUrl(id) {
+    var token = getToken();
+    if (!token) return null;
+    var res = await fetch(getApiBase() + "/files.php?download=" + encodeURIComponent(id), {
+      headers: { "Authorization": "Bearer " + token }
+    });
+    if (!res.ok) return null;
+    var blob = await res.blob();
+    var url = URL.createObjectURL(blob);
+    previewUrls.push(url);
+    return url;
+  }
 
   function setLibStatus(msg, isErr) {
     if (!statusEl) return;
@@ -90,19 +117,84 @@
   }
 
   function renderList(files) {
+    clearPreviews();
     listEl.innerHTML = "";
     files.forEach(function (f) {
       var row = document.createElement("div");
       row.className = "lib-item";
 
+      var preview = document.createElement("div");
+      preview.className = "lib-preview";
+
+      var badge = document.createElement("span");
+      badge.className = "lib-badge";
+      badge.textContent = String(f.kind).toUpperCase();
+      preview.appendChild(badge);
+
+      if (f.kind === "image") {
+        var img = document.createElement("img");
+        img.alt = f.original_name;
+        img.loading = "lazy";
+        preview.appendChild(img);
+        fetchBlobUrl(f.id).then(function (url) {
+          if (url) img.src = url;
+        });
+      } else if (f.kind === "video") {
+        var vid = document.createElement("video");
+        vid.muted = true;
+        vid.playsInline = true;
+        vid.preload = "metadata";
+        preview.appendChild(vid);
+        fetchBlobUrl(f.id).then(function (url) {
+          if (!url) return;
+          vid.src = url;
+          vid.addEventListener("loadeddata", function () {
+            try { vid.currentTime = 0.5; } catch (_) {}
+          }, { once: true });
+        });
+      } else {
+        var playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = "lib-audio-btn";
+        playBtn.title = "Putar pratinjau audio";
+        playBtn.textContent = "▶";
+        playBtn.addEventListener("click", async function () {
+          if (previewAudio && previewAudioBtn === playBtn) {
+            previewAudio.pause();
+            previewAudio = null;
+            playBtn.textContent = "▶";
+            previewAudioBtn = null;
+            return;
+          }
+          if (previewAudio) {
+            previewAudio.pause();
+            if (previewAudioBtn) previewAudioBtn.textContent = "▶";
+          }
+          playBtn.textContent = "…";
+          var url = await fetchBlobUrl(f.id);
+          if (!url) { playBtn.textContent = "▶"; return; }
+          previewAudio = new Audio(url);
+          previewAudioBtn = playBtn;
+          playBtn.textContent = "■";
+          previewAudio.addEventListener("ended", function () {
+            playBtn.textContent = "▶";
+            previewAudio = null;
+            previewAudioBtn = null;
+          });
+          previewAudio.play().catch(function () { playBtn.textContent = "▶"; });
+        });
+        preview.appendChild(playBtn);
+      }
+
       var meta = document.createElement("div");
       meta.className = "lib-meta";
       var nameEl = document.createElement("div");
       nameEl.className = "lib-name";
+      nameEl.title = f.original_name;
       nameEl.textContent = f.original_name;
       var subEl = document.createElement("div");
       subEl.className = "lib-sub";
-      subEl.textContent = String(f.kind).toUpperCase() + " • " + fmtBytes(f.size_bytes);
+      subEl.textContent = fmtBytes(f.size_bytes);
       meta.appendChild(nameEl);
       meta.appendChild(subEl);
 
@@ -122,6 +214,7 @@
 
       acts.appendChild(useBtn);
       acts.appendChild(delBtn);
+      row.appendChild(preview);
       row.appendChild(meta);
       row.appendChild(acts);
       listEl.appendChild(row);
@@ -190,6 +283,7 @@
   }
 
   function closeModal() {
+    clearPreviews();
     if (modal) modal.hidden = true;
   }
 
