@@ -1,0 +1,15 @@
+node_modules/
+www/
+.DS_Store
+*.log
+
+# Android build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# iOS build outputs
+ios/App/build/
+ios/App/CapApp-SPM/symlinks/
+ios/App/Pods/

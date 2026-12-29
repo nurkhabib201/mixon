@@ -1,0 +1,950 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Aplikasi Pengolah Musik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg></span><span>Pengolah Musik<small>STUDIO AUDIO</small></span></div>
+  <div class="project">
+    <input id="projectName" type="text" value="Proyek baru" aria-label="Nama proyek">
+    <span class="saved"><i></i><span id="saveStatus">Tersimpan</span></span>
+  </div>
+  <button type="button" class="topbtn" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg class="ic" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+  <button type="button" class="topbtn" id="redoBtn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled><svg class="ic" viewBox="0 0 24 24"><path d="m16 5 4 4-4 4"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+  <button type="button" id="projectBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="hide-m">Proyek</span></button>
+  <button type="button" class="primary" id="topExport"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>Export</button>
+</header>
+
+<div class="modebar">
+  <div class="segmented" role="tablist" aria-label="Pilih editor">
+    <button type="button" data-appmode-btn="musik" class="active" aria-selected="true">Musik</button>
+    <button type="button" data-appmode-btn="gambar" aria-selected="false">Gambar</button>
+    <button type="button" data-appmode-btn="video" aria-selected="false">Video</button>
+  </div>
+  <span class="prolabel">Fitur Pro lokal aktif</span>
+</div>
+
+<div class="main">
+<nav class="rail tabs" role="tablist" aria-label="Mode dan alat">
+  <button type="button" role="tab" data-mode="editor" aria-selected="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>Editor</button>
+  <button type="button" role="tab" data-mode="ringtone" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6ZM10 19a2 2 0 0 0 4 0"/></svg>Ringtone</button>
+  <button type="button" role="tab" data-mode="karaoke" aria-selected="false"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Karaoke</button>
+  <div class="sep"></div>
+  <button type="button" data-panel="panelPotong"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 19M8.5 16.5 20 5"/></svg>Potong</button>
+  <button type="button" data-panel="panelNada"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>Nada</button>
+  <button type="button" data-panel="panelEfek"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>Efek</button>
+  <button type="button" data-panel="panelMaster"><svg class="ic" viewBox="0 0 24 24"><path d="M4 14v-3M4 20v-2M12 20v-8M12 8V4M20 20v-5M20 11V4"/><circle cx="4" cy="14" r="0"/></svg>Master</button>
+  <button type="button" data-panel="panelAransemen"><svg class="ic" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Susun</button>
+  <div class="spacer"></div>
+  <button type="button" data-panel="panelProyek"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Proyek</button>
+  <button type="button" data-panel="panelRilis"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Rilis</button>
+  <button type="button" data-panel="panelInfo"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Info</button>
+</nav>
+
+<section class="stage" id="studio">
+  <div class="stage-head">
+    <div class="ttl"><h2 id="modeTitle">Editor</h2><p id="modeDesc"></p></div>
+    <div class="mode-acts">
+      <button type="button" id="modePrimaryBtn"></button>
+      <button type="button" id="modeSecondaryBtn"></button>
+    </div>
+  </div>
+  <div class="mode-sheet tabs" id="modeSheet" role="tablist" aria-label="Pilih mode">
+    <button type="button" role="tab" data-mode="editor" aria-selected="true">Editor</button>
+    <button type="button" role="tab" data-mode="ringtone" aria-selected="false">Ringtone</button>
+    <button type="button" role="tab" data-mode="karaoke" aria-selected="false">Karaoke</button>
+  </div>
+
+  <div class="canvas">
+    <div class="dropzone" id="dropZone">
+      <div class="dz-text">
+        <p class="big">Tarik file audio ke sini</p>
+        <p class="muted small" style="margin:2px 0 0">MP3 &middot; WAV &middot; M4A &middot; OGG &middot; FLAC</p>
+      </div>
+      <div class="filebtns">
+        <button type="button" class="primary" id="chooseBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V5m0 0-4.5 4.5M12 5l4.5 4.5M4 20h16"/></svg>Pilih file</button>
+        <button type="button" id="demoBtn">Demo</button>
+        <button type="button" id="recordBtn">Rekam</button>
+        <button type="button" id="mergeBtn">Gabung</button>
+      </div>
+      <input type="file" id="fileInput" accept="audio/*" hidden>
+      <input type="file" id="mergeInput" accept="audio/*" hidden>
+      <p id="fileStatus" aria-live="polite"></p>
+    </div>
+
+    <div class="player-head">
+      <span id="fileName">&ndash;</span>
+      <span class="chips" id="fileMeta"></span>
+    </div>
+    <div class="ruler" id="ruler" aria-hidden="true"></div>
+    <div class="cutbar">
+      <button type="button" id="musicCutBtn" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 19M8.5 16.5 20 5"/></svg>Potong</button>
+      <button type="button" id="musicSplitBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/></svg>Belah</button>
+      <span class="cut-hint" id="musicCutHint">Seret di gelombang, atau tekan Potong lalu klik awal&ndash;akhir.</span>
+    </div>
+    <div class="wavewrap" id="waveWrap" tabindex="0" role="application" aria-label="Gelombang audio. Seret untuk memilih bagian, klik untuk lompat. Keyboard: panah geser playhead, Enter tandai awal akhir saat Potong aktif.">
+      <canvas id="waveCanvas"></canvas>
+      <div class="dim" id="dimLeft" style="left:0;width:0"></div>
+      <div class="dim" id="dimRight" style="right:0;width:0"></div>
+      <div class="cut-sel" id="musicSel" hidden></div>
+      <span class="cut-mark" id="musicMarkA" hidden>A</span>
+      <span class="cut-mark b" id="musicMarkB" hidden>B</span>
+      <div id="playhead" style="left:0"></div>
+      <div class="handle" id="handleStart" data-handle="start" style="left:0" title="Awal"></div>
+      <div class="handle" id="handleEnd" data-handle="end" style="left:100%" title="Akhir"></div>
+      <div id="waveEmpty"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M3 12h2l2-6 3 12 3-16 3 13 2-3h3"/></svg><span>Belum ada file<br><span class="small">Pilih file atau coba demo.</span></span></div>
+    </div>
+    <div class="cut-actions" id="musicCutActions" hidden>
+      <span class="cut-label" id="musicCutLabel" aria-live="polite"></span>
+      <button type="button" class="primary" id="musicKeepBtn">Simpan bagian</button>
+      <button type="button" id="musicDeleteBtn">Hapus bagian</button>
+      <button type="button" id="musicCancelBtn">Batal</button>
+    </div>
+    <div class="timeline" aria-hidden="true"><div class="track"></div><div id="clip">&ndash;</div></div>
+    <div class="tracks" id="trackLanes" aria-label="Timeline multi-track">
+      <div class="trow"><span class="tname">Lagu</span><div class="tlane" id="laneLagu"></div></div>
+      <div class="trow"><span class="tname">Layer</span><div class="tlane" id="laneLayer"></div></div>
+      <div class="trow"><span class="tname">Musik</span><div class="tlane" id="laneMusik"></div></div>
+    </div>
+    <div class="timebar">
+      <span id="timeNow">0:00.0</span>
+      <span id="timeTrim">&ndash;</span>
+      <span id="timeTotal">Total: 0:00.0</span>
+    </div>
+    <div class="zoomrow">
+      <label for="zoomRange">Zoom</label>
+      <input type="range" id="zoomRange" min="60" max="300" step="10" value="100" aria-label="Zoom">
+      <span class="val" id="zoomVal">100%</span>
+    </div>
+  </div>
+</section>
+
+<section class="stage-alt" id="stageGambar">
+  <div class="stage-head">
+    <div class="ttl"><h2>Gambar</h2><p class="muted small" style="margin:0">Potong, filter, teks, stiker.</p></div>
+    <div class="mode-acts">
+      <button type="button" class="primary" id="imgUploadBtn">Upload gambar</button>
+      <button type="button" id="imgSampleBtn">Contoh</button>
+      <button type="button" id="imgCropBtn2"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M2 6h14a2 2 0 0 1 2 2v14"/></svg>Potong</button>
+      <button type="button" id="imgCropResetBtn2" hidden>Reset potong</button>
+      <button type="button" id="imgToolsBtn">Alat</button>
+      <button type="button" class="primary" id="imgExportBtn">Export</button>
+    </div>
+  </div>
+  <div id="cropBar" hidden>
+    <div class="crop-ratios" role="group" aria-label="Rasio potong">
+      <button type="button" data-crop-ratio="bebas" aria-pressed="true">Bebas</button>
+      <button type="button" data-crop-ratio="1:1" aria-pressed="false">1:1</button>
+      <button type="button" data-crop-ratio="4:5" aria-pressed="false">4:5</button>
+      <button type="button" data-crop-ratio="9:16" aria-pressed="false">9:16</button>
+      <button type="button" data-crop-ratio="16:9" aria-pressed="false">16:9</button>
+      <button type="button" data-crop-ratio="cover" aria-pressed="false">Cover</button>
+    </div>
+    <span class="val" id="cropSizeLabel" aria-live="polite">—</span>
+    <div class="crop-acts">
+      <button type="button" id="cropCancelBtn">Batal</button>
+      <button type="button" class="primary" id="cropApplyBtn">Terapkan</button>
+    </div>
+  </div>
+  <div class="canvas-stage" id="imgStage">
+    <canvas id="imgCanvas" width="900" height="900" aria-label="Kanvas gambar"></canvas>
+    <div id="cropOverlay" hidden tabindex="0" role="application" aria-label="Kotak potong. Seret pegangan untuk mengubah ukuran, seret tengah untuk menggeser.">
+      <div id="cropBox">
+        <span id="cropSize">—</span>
+        <span class="crop-h" data-h="nw"></span><span class="crop-h" data-h="n"></span><span class="crop-h" data-h="ne"></span>
+        <span class="crop-h" data-h="e"></span><span class="crop-h" data-h="se"></span><span class="crop-h" data-h="s"></span>
+        <span class="crop-h" data-h="sw"></span><span class="crop-h" data-h="w"></span>
+      </div>
+    </div>
+  </div>
+  <p class="hint" id="imgStatus" aria-live="polite">Upload gambar atau pakai contoh, lalu tekan Potong.</p>
+  <input type="file" id="imgInput" accept="image/*" hidden>
+</section>
+
+<section class="stage-alt" id="stageVideo">
+  <div class="stage-head">
+    <div class="ttl"><h2>Video</h2><p class="muted small" style="margin:0">Potong, filter, teks, musik latar.</p></div>
+    <div class="mode-acts">
+      <button type="button" class="primary" id="vidUploadBtn">Upload video</button>
+      <button type="button" id="vidDemoBtn">Contoh</button>
+      <button type="button" id="vidToolsBtn">Alat</button>
+      <button type="button" class="primary" id="vidExportBtn">Export WebM</button>
+    </div>
+  </div>
+  <div class="canvas-stage"><canvas id="vidCanvas" width="540" height="960" aria-label="Pratinjau video"></canvas></div>
+  <div class="cutbar">
+    <button type="button" id="vidCutBtn" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 19M8.5 16.5 20 5"/></svg>Potong</button>
+    <button type="button" id="vidSplitBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/></svg>Belah</button>
+    <span class="cut-hint" id="vidCutHint">Seret di timeline, atau tekan Potong lalu klik awal&ndash;akhir.</span>
+  </div>
+  <div class="vid-timeline" id="vidTimeline" tabindex="0" role="application" aria-label="Timeline video. Seret untuk memilih bagian, klik untuk lompat. Keyboard: panah geser playhead, Enter tandai awal akhir saat Potong aktif.">
+    <div class="vid-ruler" id="vidRuler" aria-hidden="true"></div>
+    <div class="vid-strip" id="vidStrip"></div>
+    <div class="cut-sel" id="vidSel" hidden style="top:28px;bottom:12px;left:12px;right:12px"></div>
+    <span class="cut-mark" id="vidMarkA" hidden style="top:32px">A</span>
+    <span class="cut-mark b" id="vidMarkB" hidden style="top:32px">B</span>
+    <div class="vid-playhead" id="vidPlayhead" style="left:12px"></div>
+  </div>
+  <div class="cut-actions" id="vidCutActions" hidden>
+    <span class="cut-label" id="vidCutLabel" aria-live="polite"></span>
+    <button type="button" class="primary" id="vidKeepBtn">Simpan bagian</button>
+    <button type="button" id="vidDeleteBtn">Hapus bagian</button>
+    <button type="button" id="vidCancelBtn">Batal</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <button type="button" id="vidPlayBtn" aria-label="Putar / jeda video">&#9654;</button>
+    <input type="range" id="vidSeek" min="0" max="1000" value="0" aria-label="Posisi video" style="flex:1">
+    <span class="val" id="vidTime">0:00 / 0:00</span>
+  </div>
+  <div class="exp-progress" id="vidProgress" hidden><div id="vidFill" style="height:100%;width:0%;background:var(--grad);border-radius:99px;transition:width .25s"></div></div>
+  <p class="hint" id="vidStatus" aria-live="polite">Upload video untuk mulai. Export WebM dirender real-time di browser.</p>
+  <input type="file" id="vidInput" accept="video/*" hidden>
+  <video id="vidEl" playsinline preload="auto" style="display:none"></video>
+</section>
+
+<aside class="panel" id="sidePanel" aria-label="Panel properti">
+  <section class="panel-sec active" id="panelPotong">
+    <h2><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 19M8.5 16.5 20 5"/></svg>Potong</h2>
+    <p class="hint" style="margin:0 0 12px">Langsung di gelombang: seret, atau tekan Potong lalu klik awal&ndash;akhir.</p>
+    <div class="trimnums">
+      <div class="field"><label for="trimStartNum">Mulai (dtk)</label><input type="number" id="trimStartNum" min="0" step="0.1" value="0"></div>
+      <div class="field"><label for="trimEndNum">Selesai (dtk)</label><input type="number" id="trimEndNum" min="0" step="0.1" value="0"></div>
+    </div>
+    <div class="field"><div class="lab"><span>Awal</span><span class="val" id="trimStartVal">0:00.0</span></div>
+      <input type="range" id="trimStartRange" min="0" max="100" step="0.1" value="0" aria-label="Awal"></div>
+    <div class="field"><div class="lab"><span>Akhir</span><span class="val" id="trimEndVal">0:00.0</span></div>
+      <input type="range" id="trimEndRange" min="0" max="100" step="0.1" value="100" aria-label="Akhir"></div>
+    <div class="btnrow">
+      <button type="button" id="resetTrimBtn">Reset</button>
+      <button type="button" id="autoSilenceBtn">Potong hening</button>
+      <button type="button" id="loudestBtn">Bagian ramai</button>
+      <button type="button" id="loopSelBtn" aria-pressed="false">Loop pilihan</button>
+    </div>
+    <div class="field" style="margin-top:18px"><div class="lab"><span>Fade in</span><span class="val" id="fadeInVal">0,0 dtk</span></div>
+      <input type="range" id="fadeIn" min="0" max="10" step="0.1" value="0" aria-label="Fade in"></div>
+    <div class="field"><div class="lab"><span>Fade out</span><span class="val" id="fadeOutVal">0,0 dtk</span></div>
+      <input type="range" id="fadeOut" min="0" max="10" step="0.1" value="0" aria-label="Fade out"></div>
+  </section>
+
+  <section class="panel-sec" id="panelNada">
+    <h2><svg class="ic" viewBox="0 0 24 24"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>Nada</h2>
+    <div class="field"><div class="lab"><span>Tempo</span><span class="val" id="tempoVal">100%</span></div>
+      <input type="range" id="tempo" min="60" max="140" step="1" value="100" aria-label="Tempo persen"></div>
+    <div class="field"><div class="lab"><span>Pitch</span><span class="val" id="pitchVal">0 semitone</span></div>
+      <input type="range" id="pitch" min="-6" max="6" step="0.5" value="0" aria-label="Pitch"></div>
+    <div class="field"><div class="lab"><span>Kurangi vokal</span><span class="val" id="vocalVal">0%</span></div>
+      <input type="range" id="vocalReduce" min="0" max="100" step="1" value="0" aria-label="Kurangi vokal">
+      <p class="hint" id="vocalHint">Untuk lagu stereo.</p></div>
+    <div class="btnrow">
+      <button type="button" id="resetPitchBtn">Reset</button>
+      <button type="button" id="vocal75Btn">Vokal &minus;75%</button>
+    </div>
+  </section>
+
+  <section class="panel-sec" id="panelEfek">
+    <h2><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>Efek</h2>
+    <div class="field"><div class="lab"><span>Bass</span><span class="val" id="eqLowVal">0 dB</span></div>
+      <input type="range" id="eqLow" min="-12" max="12" step="0.5" value="0" aria-label="Equalizer bass"></div>
+    <div class="field"><div class="lab"><span>Vokal</span><span class="val" id="eqMidVal">0 dB</span></div>
+      <input type="range" id="eqMid" min="-12" max="12" step="0.5" value="0" aria-label="Equalizer tengah"></div>
+    <div class="field"><div class="lab"><span>Treble</span><span class="val" id="eqHighVal">0 dB</span></div>
+      <input type="range" id="eqHigh" min="-12" max="12" step="0.5" value="0" aria-label="Equalizer treble"></div>
+    <div class="field"><div class="lab"><span>Reverb</span><span class="val" id="reverbVal">0%</span></div>
+      <input type="range" id="reverbMix" min="0" max="70" step="1" value="0" aria-label="Reverb"></div>
+    <h3 style="margin-top:8px">Preset</h3>
+    <div class="preset-grid">
+      <button type="button" data-preset="netral"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12h16"/></svg>Netral</button>
+      <button type="button" data-preset="podcast"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Podcast</button>
+      <button type="button" data-preset="vokal"><svg class="ic" viewBox="0 0 24 24"><path d="M4 14v-3M8 17V7M12 20V4M16 16V8M20 13v-2"/></svg>Vokal</button>
+      <button type="button" data-preset="bass"><svg class="ic" viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 9v6M16 5v14M20 10v4"/></svg>Bass</button>
+      <button type="button" data-preset="karaoke"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>Karaoke</button>
+      <button type="button" data-preset="ringtone"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6ZM10 19a2 2 0 0 0 4 0"/></svg>Ringtone</button>
+    </div>
+  </section>
+
+  <section class="panel-sec" id="panelMaster">
+    <h2><svg class="ic" viewBox="0 0 24 24"><path d="M4 20v-6M12 20V8M20 20v-9M4 10V4M12 4v0M20 7V4"/></svg>Master</h2>
+    <div class="field"><div class="lab"><span>Volume</span><span class="val" id="volumeVal">0 dB</span></div>
+      <input type="range" id="volume" min="-18" max="12" step="0.5" value="0" aria-label="Volume"></div>
+    <div class="field"><div class="lab"><span>Limiter</span><span class="val" id="limiterVal">Aktif</span></div>
+      <div class="btnrow"><button type="button" id="limiterBtn" aria-pressed="true">Aktif</button></div></div>
+    <div class="field"><label for="normalize" style="display:block;font-weight:700;margin-bottom:5px">Normalisasi</label>
+      <select id="normalize">
+        <option value="peak" selected>Puncak &minus;1 dB</option>
+        <option value="loudness">Loudness (target di bawah)</option>
+        <option value="none">Tanpa normalisasi</option>
+      </select></div>
+    <div class="field"><label for="loudTarget" style="display:block;font-weight:700;margin-bottom:5px">Target loudness</label>
+      <select id="loudTarget">
+        <option value="-11">&minus;11 LUFS (keras)</option>
+        <option value="-14" selected>&minus;14 LUFS (streaming)</option>
+        <option value="-16">&minus;16 LUFS (lembut)</option>
+      </select></div>
+    <div class="field"><div class="lab"><span>Lebar stereo</span><span class="val" id="widthVal">100%</span></div>
+      <input type="range" id="stereoWidth" min="0" max="200" step="5" value="100" aria-label="Lebar stereo"></div>
+    <h3>Preset master</h3>
+    <div class="preset-grid" style="margin-bottom:16px">
+      <button type="button" data-master="pop">Pop</button>
+      <button type="button" data-master="koplo">Koplo</button>
+      <button type="button" data-master="akustik">Akustik</button>
+      <button type="button" data-master="podcast">Podcast</button>
+    </div>
+    <h3>Analisis lagu</h3>
+    <dl class="analysis">
+      <div class="row"><dt>BPM (perkiraan)</dt><dd id="anBpm">&ndash;</dd></div>
+      <div class="row"><dt>Nada dasar</dt><dd id="anKey">&ndash;</dd></div>
+    </dl>
+    <div class="btnrow">
+      <button type="button" id="analyzeBtn">Deteksi BPM &amp; nada</button>
+      <button type="button" id="applyBpmBtn" disabled>Pakai BPM</button>
+      <button type="button" id="applyKeyBtn" disabled>Pakai nada</button>
+    </div>
+    <p class="hint" id="analyzeStatus" aria-live="polite"></p>
+    <button type="button" class="tap-big" id="tapBtn" style="margin:8px 0 4px">Tap tempo</button>
+    <p class="hint" id="tapStatus" aria-live="polite">Ketuk mengikuti ketukan.</p>
+    <dl class="analysis" id="analysisList">
+      <div class="row"><dt>Durasi</dt><dd id="anDur">&ndash;</dd></div>
+      <div class="row"><dt>Puncak</dt><dd id="anPeak">&ndash;</dd></div>
+      <div class="row"><dt>Loudness</dt><dd id="anLoud">&ndash;</dd></div>
+      <div class="row"><dt>Clipping</dt><dd id="anClip">&ndash;</dd></div>
+      <div class="row"><dt>Hening</dt><dd id="anSilence">&ndash;</dd></div>
+      <div class="row"><dt>Format</dt><dd id="anFormat">&ndash;</dd></div>
+    </dl>
+    <div class="btnrow"><button type="button" id="loudnessBtn">Samakan loudness</button></div>
+    <h3 style="margin-top:22px">Ekspor</h3>
+    <ul class="summary" id="exportSummary">
+      <li>WAV 16-bit &middot; 44,1 kHz &middot; stereo</li>
+    </ul>
+    <button type="button" class="primary" id="exportBtn">Unduh WAV</button>
+    <div class="exp-progress" id="exportProgress" hidden><div id="exportFill"></div></div>
+    <button type="button" id="sheetBtn">Lembar rilis</button>
+    <p id="exportResult" aria-live="polite"></p>
+  </section>
+
+  <section class="panel-sec" id="panelRilis">
+    <div id="soundon">
+    <h2><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Rilis SoundOn</h2>
+    <div class="warnbox"><p class="small" style="margin:0">Cek teknis lolos &ne; lolos copyright. Pakai musik yang kamu miliki haknya.</p></div>
+    <h3>Cek otomatis</h3>
+    <div class="so-summary warn" id="soSummary" aria-live="polite">
+      <span class="so-dot" id="soDot">!</span>
+      <span><strong id="soSummaryTitle">Belum ada lagu</strong><small id="soSummarySub">Upload lagu untuk cek durasi &amp; hening.</small></span>
+    </div>
+    <ul class="checks" id="techChecks"></ul>
+    <p class="hint">Syarat: durasi &gt;60 dtk &middot; hening &le;5 dtk &middot; cover 3000&times;3000. Hening dihitung di bawah &minus;45 dB.</p>
+    <div class="btnrow"><button type="button" id="potongHeningBtn" disabled>Potong hening</button></div>
+    <div class="cover-row">
+      <div class="cover-ph" id="coverPlaceholder">Cover<br>3000&times;3000</div>
+      <img class="cover-thumb" id="coverPreview" alt="Pratinjau cover" hidden>
+      <div class="cover-info">
+        <strong>Cover</strong>
+        <p id="coverStatus">Belum dipilih. Perlu 3000&times;3000.</p>
+        <div class="btnrow" style="margin-top:0">
+          <button type="button" id="coverBtn">Pilih cover</button>
+          <button type="button" id="coverRemoveBtn" hidden>Hapus</button>
+        </div>
+        <input type="file" id="coverInput" accept="image/*" hidden>
+      </div>
+    </div>
+    <h3 style="margin-top:22px">Editor cover</h3>
+    <canvas id="coverCanvas" width="600" height="600" aria-label="Pratinjau cover persegi"></canvas>
+    <div class="field" style="margin-top:12px"><div class="lab"><span>Zoom gambar</span><span class="val" id="coverZoomVal">100%</span></div>
+      <input type="range" id="coverZoom" min="100" max="300" step="5" value="100" aria-label="Zoom cover"></div>
+    <div class="two">
+      <div class="field"><div class="lab"><span>Geser X</span></div>
+        <input type="range" id="coverX" min="-50" max="50" step="1" value="0" aria-label="Geser cover horizontal"></div>
+      <div class="field"><div class="lab"><span>Geser Y</span></div>
+        <input type="range" id="coverY" min="-50" max="50" step="1" value="0" aria-label="Geser cover vertikal"></div>
+    </div>
+    <div class="formgrid">
+      <div class="field"><label for="coverTitle">Teks judul</label><input type="text" id="coverTitle" placeholder="Ikut judul lagu"></div>
+      <div class="field"><label for="coverArtist">Teks artis</label><input type="text" id="coverArtist" placeholder="Ikut nama artis"></div>
+      <div class="field"><label for="coverFormat">Format unduhan</label>
+        <select id="coverFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
+    </div>
+    <div class="btnrow">
+      <button type="button" class="primary" id="coverExportBtn">Export cover 3000&times;3000</button>
+      <button type="button" id="coverSampleBtn">Cover contoh</button>
+    </div>
+    <p class="hint" id="coverEditStatus" aria-live="polite">Crop persegi otomatis. Hasil export langsung dipakai untuk cek SoundOn.</p>
+    <h3 style="margin-top:22px">Metadata</h3>
+    <div class="formgrid">
+      <div class="field"><label for="metaTitle">Judul *</label><input type="text" id="metaTitle" placeholder="Judul lagu"></div>
+      <div class="field"><label for="metaArtist">Artis *</label><input type="text" id="metaArtist" placeholder="Nama artis"></div>
+      <div class="field"><label for="metaGenre">Genre *</label><input type="text" id="metaGenre" list="genreList" placeholder="Pop, Dangdut, EDM…">
+        <datalist id="genreList"><option value="Pop"></option><option value="Dangdut"></option><option value="Koplo"></option><option value="Rock"></option><option value="EDM"></option><option value="Hip-Hop"></option><option value="R&amp;B"></option><option value="Religi"></option><option value="Akustik"></option><option value="Instrumental"></option></datalist></div>
+      <div class="field"><label for="metaLanguage">Bahasa *</label>
+        <select id="metaLanguage"><option value="">Pilih</option><option>Indonesia</option><option>Inggris</option><option>Jawa</option><option>Sunda</option><option>Arab</option><option>Instrumental</option><option>Lainnya</option></select></div>
+      <div class="field"><label for="metaWriter">Penulis *</label><input type="text" id="metaWriter" placeholder="Nama penulis"></div>
+      <div class="field"><label for="metaYear">Tahun</label><input type="number" id="metaYear" min="2000" max="2100" step="1"></div>
+      <div class="field"><label for="metaIsrc">ISRC</label><input type="text" id="metaIsrc" placeholder="Kosongkan bila belum ada"></div>
+      <div class="field"><label for="metaGenerator">Generator AI</label><input type="text" id="metaGenerator" placeholder="Nama layanan AI"></div>
+      <div class="field"><label for="metaLicense">Lisensi AI</label><input type="text" id="metaLicense" placeholder="Mis. paket berbayar"></div>
+      <div class="field"><label for="metaDate">Tanggal dibuat</label><input type="date" id="metaDate"></div>
+    </div>
+    <h3 style="margin-top:22px">Lirik</h3>
+    <div class="field"><label for="metaLyrics" style="display:block;font-weight:700;font-size:.88rem;margin-bottom:5px">Tulis / tempel lirik</label>
+      <textarea id="metaLyrics" placeholder="[Verse]&#10;Baris lirik…&#10;&#10;[Chorus]&#10;…"></textarea>
+      <p class="hint"><span id="lyricsCount">0 kata</span> &middot; ikut lembar rilis &amp; file proyek.</p></div>
+    <h3 style="margin-top:22px">Checklist</h3>
+    <div class="formgrid">
+      <div class="field"><label for="declLicense">Lisensi AI komersial</label>
+        <select id="declLicense"><option value="unknown">Belum cek</option><option value="good">Ya, hak komersial</option><option value="warn">Berbayar, belum baca syarat</option><option value="bad">Gratis / dilarang komersial</option></select></div>
+      <div class="field"><label for="declOriginal">Lirik orisinal</label>
+        <select id="declOriginal"><option value="unknown">Belum yakin</option><option value="good">Ya, buatan sendiri</option><option value="warn">Ada yang mirip, belum cek</option><option value="bad">Memakai lagu orang lain</option></select></div>
+      <div class="field"><label for="declSample">Tanpa sample tanpa izin</label>
+        <select id="declSample"><option value="unknown">Belum yakin</option><option value="good">Tidak ada</option><option value="warn">Ada, izin tertulis</option><option value="bad">Ada, tanpa izin</option></select></div>
+      <div class="field"><label for="declProof">Bukti pembuatan tersimpan</label>
+        <select id="declProof"><option value="unknown">Belum</option><option value="good">Sudah lengkap</option><option value="warn">Sebagian</option></select></div>
+      <div class="field"><label for="declDisclosure">Disclosure AI bila diminta</label>
+        <select id="declDisclosure"><option value="unknown">Belum paham</option><option value="good">Siap mengisi</option><option value="warn">Cek dulu di SoundOn</option></select></div>
+    </div>
+    <div class="verdict warn" id="verdictBox" style="margin-top:22px">
+      <h3 id="verdictTitle">Belum ada file</h3>
+      <div class="progress"><div id="readyFill"></div></div>
+      <p class="small" id="verdictText" style="margin:0">Upload lagu untuk mulai.</p>
+      <ul class="summary" id="verdictReasons" style="margin-top:8px"></ul>
+    </div>
+    </div>
+  </section>
+
+  <section class="panel-sec" id="panelAransemen">
+    <h2><svg class="ic" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Susun</h2>
+    <div class="warnbox"><p class="small" style="margin:0">Aransemen baru &ne; bebas hak cipta.</p></div>
+
+    <h3>Bagian lagu</h3>
+    <p class="hint" style="margin:0 0 8px">Atur potongan di gelombang, lalu tambah.</p>
+    <div class="two">
+      <div class="field" style="margin-bottom:8px"><label for="clipLabel" style="display:block;font-weight:700;font-size:.85rem;margin-bottom:4px">Nama bagian</label>
+        <select id="clipLabel"><option>Intro</option><option>Verse</option><option>Pre</option><option selected>Chorus</option><option>Bridge</option><option>Outro</option><option>Bagian</option></select></div>
+      <div class="field" style="margin-bottom:8px"><span class="lab" style="font-weight:700;font-size:.85rem">Otomatis</span>
+        <div class="btnrow" style="margin-top:4px"><button type="button" id="split4Btn">Bagi 4</button></div></div>
+    </div>
+    <div class="btnrow" style="margin-bottom:12px">
+      <button type="button" class="primary" id="addClipBtn">+ Bagian</button>
+      <button type="button" id="applyArrBtn">Terapkan</button>
+      <button type="button" id="origArrBtn">Asli</button>
+      <button type="button" id="resetArrBtn">Reset</button>
+    </div>
+    <div class="field"><div class="lab"><span>Crossfade antar bagian</span><span class="val" id="crossfadeVal">0,0 dtk</span></div>
+      <input type="range" id="crossfade" min="0" max="2" step="0.1" value="0" aria-label="Crossfade antar bagian"></div>
+    <div id="clipList"><p class="empty-note">Belum ada bagian.</p></div>
+
+    <h3 style="margin-top:20px">Track</h3>
+    <div class="trackctl"><span class="tn">Lagu</span>
+      <input type="range" id="trkLaguVol" min="0" max="120" step="1" value="100" aria-label="Volume track lagu">
+      <button type="button" class="ms" id="trkLaguM" aria-pressed="false">M</button>
+      <button type="button" class="ms" id="trkLaguS" aria-pressed="false">S</button></div>
+    <div class="trackctl"><span class="tn">Layer</span>
+      <input type="range" id="trkLayerVol" min="0" max="120" step="1" value="90" aria-label="Volume track layer">
+      <button type="button" class="ms" id="trkLayerM" aria-pressed="false">M</button>
+      <button type="button" class="ms" id="trkLayerS" aria-pressed="false">S</button></div>
+    <div class="trackctl"><span class="tn">Musik</span>
+      <input type="range" id="trkMusikVol" min="0" max="120" step="1" value="90" aria-label="Volume track musik">
+      <button type="button" class="ms" id="trkMusikM" aria-pressed="false">M</button>
+      <button type="button" class="ms" id="trkMusikS" aria-pressed="false">S</button></div>
+
+    <h3 style="margin-top:20px">Genre</h3>
+    <p class="hint" style="margin:0 0 8px">Preset pola + bunyi. Tetap bisa diubah manual.</p>
+    <div class="genre-grid" id="genreGrid">
+      <button type="button" data-genre="pop">Pop</button>
+      <button type="button" data-genre="poprock">Pop Rock</button>
+      <button type="button" data-genre="rock">Rock</button>
+      <button type="button" data-genre="reggae">Reggae</button>
+      <button type="button" data-genre="remix">Remix</button>
+      <button type="button" data-genre="koplo">Koplo</button>
+      <button type="button" data-genre="dangdut">Dangdut</button>
+      <button type="button" data-genre="hiphop">Hip-hop</button>
+      <button type="button" data-genre="rnb">R&amp;B</button>
+      <button type="button" data-genre="akustik">Akustik</button>
+      <button type="button" data-genre="jazz">Jazz</button>
+      <button type="button" data-genre="blues">Blues</button>
+      <button type="button" data-genre="metal">Metal</button>
+      <button type="button" data-genre="edm">EDM</button>
+      <button type="button" data-genre="lofi">Lo-fi</button>
+      <button type="button" data-genre="podcast">Podcast</button>
+    </div>
+    <input type="hidden" id="genreChoice" value="">
+    <h3>Drum &middot; Bass &middot; Chord</h3>
+    <div class="toggles">
+      <button type="button" id="tgDrum" aria-pressed="false">Drum</button>
+      <button type="button" id="tgBass" aria-pressed="false">Bass</button>
+      <button type="button" id="tgChord" aria-pressed="false">Chord</button>
+    </div>
+    <div>
+      <div class="field"><label for="musicKey" style="display:block;font-weight:700;font-size:.85rem;margin-bottom:4px">Nada dasar</label>
+        <select id="musicKey"><option value="0">C</option><option value="1">C#</option><option value="2">D</option><option value="3">D#</option><option value="4">E</option><option value="5">F</option><option value="6">F#</option><option value="7">G</option><option value="8">G#</option><option value="9">A</option><option value="10">A#</option><option value="11">B</option></select></div>
+    </div>
+    <div class="field"><div class="lab"><span>BPM</span><span class="val" id="bpmVal">100</span></div>
+      <input type="range" id="musicBpm" min="60" max="160" step="1" value="100" aria-label="BPM"></div>
+    <div class="seqrow"><span class="sn">Kick</span><div class="grid16" id="seqKick"></div></div>
+    <div class="seqrow"><span class="sn">Snare</span><div class="grid16" id="seqSnare"></div></div>
+    <div class="seqrow"><span class="sn">Hat</span><div class="grid16" id="seqHat"></div></div>
+    <div class="seqrow"><span class="sn">Bass</span><div class="grid16" id="seqBass"></div></div>
+    <p class="hint" style="margin:2px 0 10px">Klik kotak: nyala/mati. Bass: &middot; &rarr; R &rarr; 3 &rarr; 5 &rarr; 8.</p>
+    <div class="barsel" id="barChords">
+      <div><label for="bar1">Bar 1</label><select id="bar1"></select></div>
+      <div><label for="bar2">Bar 2</label><select id="bar2"></select></div>
+      <div><label for="bar3">Bar 3</label><select id="bar3"></select></div>
+      <div><label for="bar4">Bar 4</label><select id="bar4"></select></div>
+    </div>
+    <div class="field" style="margin-top:14px"><div class="lab"><span>Vol drum</span><span class="val" id="volDrumVal">80%</span></div>
+      <input type="range" id="volDrum" min="0" max="100" step="1" value="80" aria-label="Volume drum"></div>
+    <div class="field"><div class="lab"><span>Vol bass</span><span class="val" id="volBassVal">70%</span></div>
+      <input type="range" id="volBass" min="0" max="100" step="1" value="70" aria-label="Volume bass"></div>
+    <div class="field"><div class="lab"><span>Vol chord</span><span class="val" id="volChordVal">50%</span></div>
+      <input type="range" id="volChord" min="0" max="100" step="1" value="50" aria-label="Volume chord"></div>
+    <div class="btnrow"><button type="button" class="primary" id="patternBtn">&#9654; Pola</button></div>
+
+    <h3 style="margin-top:22px">Layer sendiri</h3>
+    <p class="hint" style="margin:0 0 8px">Pakai headset saat rekam.</p>
+    <div class="btnrow" style="margin-bottom:12px">
+      <button type="button" class="primary" id="recLayerBtn">Rekam layer</button>
+      <button type="button" id="addLayerBtn">+ File</button>
+      <button type="button" id="demoLayerBtn">Demo layer</button>
+    </div>
+    <input type="file" id="layerInput" accept="audio/*" hidden>
+    <p id="layerStatus" aria-live="polite" style="font-weight:600;font-size:.88rem;color:var(--teal)"></p>
+    <div id="layerList"><p class="empty-note">Belum ada layer.</p></div>
+  </section>
+
+  <section class="panel-sec" id="panelProyek">
+    <h2><svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Proyek</h2>
+    <p class="muted small">Tersimpan otomatis di browser ini, termasuk audio.</p>
+    <div class="btnrow" style="margin-bottom:14px">
+      <button type="button" class="primary" id="saveProjectBtn">Simpan</button>
+      <button type="button" id="newProjectBtn">Baru</button>
+      <button type="button" id="exportProjectBtn">Export JSON</button>
+      <button type="button" id="importProjectBtn">Import JSON</button>
+    </div>
+    <input type="file" id="importProjectInput" accept="application/json,.json" hidden>
+    <p class="hint" id="projectStatus" aria-live="polite"></p>
+    <div id="projectList" style="margin-top:10px"></div>
+    <h3 style="margin-top:20px">Shortcut</h3>
+    <p class="small muted"><span class="kbd">Spasi</span> putar/jeda &middot; <span class="kbd">Ctrl+Z</span> undo &middot; <span class="kbd">Ctrl+Shift+Z</span> redo &middot; <span class="kbd">Ctrl+S</span> simpan</p>
+  </section>
+
+  <section class="panel-sec" id="panelGambar">
+    <h2>Gambar <span class="pro-badge">PRO LOKAL</span></h2>
+    <div class="crop-panel">
+      <button type="button" class="primary crop-big" id="imgCropBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M2 6h14a2 2 0 0 1 2 2v14"/></svg>Potong</button>
+      <button type="button" id="imgCropResetBtn" hidden>Reset potong</button>
+      <p class="hint" id="cropPanelStatus" aria-live="polite">Seret kotak langsung di gambar.</p>
+    </div>
+    <details class="pro-sec" open>
+      <summary>Template &amp; aset bawaan</summary>
+      <div class="pro-body">
+        <div class="tpl-grid" id="tplGrid">
+          <button type="button" data-tpl="cover">Cover Lagu<small>1:1</small></button>
+          <button type="button" data-tpl="poster">Poster<small>4:5</small></button>
+          <button type="button" data-tpl="feed">Feed<small>1:1</small></button>
+          <button type="button" data-tpl="story">Story / Reels<small>9:16</small></button>
+          <button type="button" data-tpl="presentasi">Presentasi<small>16:9</small></button>
+          <button type="button" data-tpl="polos">Latar polos<small>gradasi</small></button>
+        </div>
+        <p class="hint">Latar, pola, ikon &amp; stiker buatan sendiri di aplikasi ini.</p>
+        <div class="field" style="margin-top:10px"><label for="imgFont" style="display:block;font-weight:700;font-size:.88rem;margin-bottom:5px">Font teks</label>
+          <select id="imgFont">
+            <option value="'Plus Jakarta Sans',sans-serif">Modern</option>
+            <option value="Georgia,'Times New Roman',serif">Serif</option>
+            <option value="'Courier New',monospace">Mono</option>
+            <option value="Verdana,Geneva,sans-serif">Lebar</option>
+            <option value="'Trebuchet MS',sans-serif">Lembut</option>
+            <option value="Impact,'Arial Black',sans-serif">Poster</option>
+          </select></div>
+      </div>
+    </details>
+    <details class="pro-sec">
+      <summary>Hapus latar</summary>
+      <div class="pro-body">
+        <p class="hint" style="margin-top:0">Hasil terbaik: latar polos satu warna.</p>
+        <div class="two">
+          <div class="field"><label for="bgColor" style="display:block;font-weight:700;font-size:.88rem;margin-bottom:5px">Warna latar</label>
+            <input type="color" id="bgColor" value="#00b140"></div>
+          <div class="field"><span class="lab" style="font-weight:700;font-size:.88rem">Otomatis</span>
+            <div class="btnrow" style="margin-top:4px"><button type="button" id="bgPickBtn">Ambil pojok foto</button></div></div>
+        </div>
+        <div class="field"><div class="lab"><span>Toleransi</span><span class="val" id="bgTolVal">32</span></div>
+          <input type="range" id="bgTol" min="5" max="120" step="1" value="32" aria-label="Toleransi hapus latar"></div>
+        <div class="btnrow">
+          <button type="button" id="bgRemoveBtn" aria-pressed="false">Hapus latar</button>
+          <button type="button" class="primary" id="bgExportBtn">Export PNG transparan</button>
+        </div>
+        <p class="hint" id="bgStatus" aria-live="polite"></p>
+      </div>
+    </details>
+    <details class="pro-sec">
+      <summary>Ubah ukuran</summary>
+      <div class="pro-body">
+        <p class="hint" style="margin-top:0">Satu desain, banyak format. Crop menyesuaikan otomatis.</p>
+        <div class="btnrow" id="resizeRow">
+          <button type="button" data-resize="1080x1080">1:1</button>
+          <button type="button" data-resize="1080x1350">4:5</button>
+          <button type="button" data-resize="1080x1920">9:16</button>
+          <button type="button" data-resize="1920x1080">16:9</button>
+          <button type="button" data-resize="3000x3000">Cover 3000</button>
+        </div>
+        <div class="btnrow"><button type="button" class="primary" id="resizeAllBtn">Export semua ukuran</button></div>
+        <p class="hint" id="resizeStatus" aria-live="polite"></p>
+      </div>
+    </details>
+    <details class="pro-sec">
+      <summary>Tulis cepat</summary>
+      <div class="pro-body">
+        <div class="formgrid">
+          <div class="field"><label for="writeKeyword">Kata kunci</label>
+            <input type="text" id="writeKeyword" placeholder="Mis. lagu galau hujan"></div>
+          <div class="field"><label for="writeStyle">Gaya</label>
+            <select id="writeStyle"><option value="promo">Promo</option><option value="santai">Santai</option><option value="sedih">Sedih</option><option value="semangat">Semangat</option><option value="edukasi">Edukasi</option></select></div>
+        </div>
+        <div class="btnrow"><button type="button" class="primary" id="writeGenBtn">Buat judul &amp; caption</button>
+          <button type="button" id="writeCopyBtn">Copy</button></div>
+        <textarea id="writeOut" style="min-height:130px;margin-top:10px" placeholder="Hasil judul, caption &amp; hashtag muncul di sini." aria-label="Hasil tulis cepat"></textarea>
+        <p class="hint" id="writeStatus" aria-live="polite"></p>
+      </div>
+    </details>
+    <details class="pro-sec">
+      <summary>Brand Kit</summary>
+      <div class="pro-body">
+        <div class="two">
+          <div class="field"><label for="brandColor1" style="display:block;font-weight:700;font-size:.88rem;margin-bottom:5px">Warna utama</label>
+            <input type="color" id="brandColor1" value="#7c5cff"></div>
+          <div class="field"><label for="brandColor2" style="display:block;font-weight:700;font-size:.88rem;margin-bottom:5px">Warna aksen</label>
+            <input type="color" id="brandColor2" value="#19d3c5"></div>
+        </div>
+        <div class="field"><label for="brandFont" style="display:block;font-weight:700;font-size:.88rem;margin-bottom:5px">Font brand</label>
+          <select id="brandFont">
+            <option value="'Plus Jakarta Sans',sans-serif">Modern</option>
+            <option value="Georgia,'Times New Roman',serif">Serif</option>
+            <option value="'Courier New',monospace">Mono</option>
+            <option value="Verdana,Geneva,sans-serif">Lebar</option>
+            <option value="'Trebuchet MS',sans-serif">Lembut</option>
+            <option value="Impact,'Arial Black',sans-serif">Poster</option>
+          </select></div>
+        <div class="btnrow">
+          <button type="button" id="brandLogoBtn">Upload logo</button>
+          <button type="button" id="brandLogoDelBtn">Hapus logo</button>
+        </div>
+        <input type="file" id="brandLogoInput" accept="image/*" hidden>
+        <div class="btnrow">
+          <button type="button" class="primary" id="brandApplyBtn">Terapkan ke desain</button>
+          <button type="button" id="brandSaveBtn">Simpan</button>
+        </div>
+        <p class="hint" id="brandStatus" aria-live="polite">Tersimpan di browser ini.</p>
+      </div>
+    </details>
+    <details class="pro-sec">
+      <summary>Jadwal posting</summary>
+      <div class="pro-body">
+        <div class="formgrid">
+          <div class="field"><label for="schedTitle">Judul konten</label>
+            <input type="text" id="schedTitle" placeholder="Mis. Rilis lagu baru"></div>
+          <div class="field"><label for="schedWhen">Tanggal &amp; jam</label>
+            <input type="datetime-local" id="schedWhen" style="width:100%;font:inherit;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);min-height:44px;color-scheme:dark"></div>
+          <div class="field"><label for="schedPlatform">Platform</label>
+            <select id="schedPlatform"><option>Facebook Reels</option><option>TikTok</option><option>Instagram</option><option>YouTube</option><option>SoundOn</option><option>Lainnya</option></select></div>
+        </div>
+        <div class="btnrow">
+          <button type="button" class="primary" id="schedAddBtn">+ Jadwal</button>
+          <button type="button" id="schedIcsBtn">Export .ics</button>
+        </div>
+        <div id="schedList" style="margin-top:10px"></div>
+        <p class="hint" id="schedStatus" aria-live="polite">Pengingat lokal. Upload tetap manual di platform.</p>
+      </div>
+    </details>
+    <h3>Rasio</h3>
+    <div class="ratio-row" id="imgRatios" style="margin-bottom:14px">
+      <button type="button" data-ratio="1:1" aria-pressed="true">1:1</button>
+      <button type="button" data-ratio="9:16" aria-pressed="false">9:16</button>
+      <button type="button" data-ratio="16:9" aria-pressed="false">16:9</button>
+      <button type="button" data-ratio="4:5" aria-pressed="false">4:5</button>
+    </div>
+    <div class="btnrow" style="margin-bottom:14px">
+      <button type="button" id="imgRotateBtn">Putar 90&deg;</button>
+      <button type="button" id="imgFlipHBtn" aria-pressed="false">Balik &#8596;</button>
+      <button type="button" id="imgFlipVBtn" aria-pressed="false">Balik &#8597;</button>
+    </div>
+    <div class="field"><div class="lab"><span>Zoom</span><span class="val" id="imgZoomVal">100%</span></div>
+      <input type="range" id="imgZoom" min="100" max="300" step="5" value="100" aria-label="Zoom gambar"></div>
+    <div class="two">
+      <div class="field"><div class="lab"><span>Geser X</span></div>
+        <input type="range" id="imgX" min="-50" max="50" step="1" value="0" aria-label="Geser gambar horizontal"></div>
+      <div class="field"><div class="lab"><span>Geser Y</span></div>
+        <input type="range" id="imgY" min="-50" max="50" step="1" value="0" aria-label="Geser gambar vertikal"></div>
+    </div>
+    <h3>Filter</h3>
+    <div class="preset-grid" style="margin-bottom:14px">
+      <button type="button" data-imgpreset="normal">Normal</button>
+      <button type="button" data-imgpreset="cerah">Cerah</button>
+      <button type="button" data-imgpreset="hangat">Hangat</button>
+      <button type="button" data-imgpreset="dingin">Dingin</button>
+      <button type="button" data-imgpreset="vivid">Vivid</button>
+      <button type="button" data-imgpreset="mono">Mono</button>
+    </div>
+    <div class="field"><div class="lab"><span>Cerah</span><span class="val" id="fBrightVal">100%</span></div>
+      <input type="range" id="fBright" min="40" max="180" step="2" value="100" aria-label="Kecerahan"></div>
+    <div class="field"><div class="lab"><span>Kontras</span><span class="val" id="fContrastVal">100%</span></div>
+      <input type="range" id="fContrast" min="40" max="180" step="2" value="100" aria-label="Kontras"></div>
+    <div class="field"><div class="lab"><span>Warna</span><span class="val" id="fSaturateVal">100%</span></div>
+      <input type="range" id="fSaturate" min="0" max="220" step="2" value="100" aria-label="Saturasi"></div>
+    <div class="field"><div class="lab"><span>Hangat / dingin</span><span class="val" id="fWarmVal">0</span></div>
+      <input type="range" id="fWarm" min="-100" max="100" step="5" value="0" aria-label="Hangat dingin"></div>
+    <div class="field"><div class="lab"><span>Blur</span><span class="val" id="fBlurVal">0</span></div>
+      <input type="range" id="fBlur" min="0" max="20" step="1" value="0" aria-label="Blur"></div>
+    <div class="field"><div class="lab"><span>Hitam-putih</span><span class="val" id="fGrayVal">0%</span></div>
+      <input type="range" id="fGray" min="0" max="100" step="5" value="0" aria-label="Hitam putih"></div>
+    <h3>Teks</h3>
+    <div class="formgrid">
+      <div class="field"><label for="imgText">Isi teks</label><input type="text" id="imgText" placeholder="Tulis teks…"></div>
+      <div class="field"><label for="imgTextPos">Posisi</label>
+        <select id="imgTextPos"><option value="bawah">Bawah</option><option value="tengah">Tengah</option><option value="atas">Atas</option></select></div>
+      <div class="field"><label for="imgTextColor">Warna teks</label>
+        <select id="imgTextColor"><option value="#ffffff">Putih</option><option value="#111827">Hitam</option><option value="#ffc46b">Kuning</option><option value="#ff4d7e">Pink</option><option value="#19d3c5">Teal</option></select></div>
+    </div>
+    <div class="field" style="margin-top:12px"><div class="lab"><span>Ukuran teks</span><span class="val" id="imgTextSizeVal">64</span></div>
+      <input type="range" id="imgTextSize" min="24" max="160" step="2" value="64" aria-label="Ukuran teks"></div>
+    <div class="btnrow" style="margin-bottom:14px">
+      <button type="button" id="imgTextBold" aria-pressed="true">Tebal</button>
+      <button type="button" id="imgTextShadow" aria-pressed="true">Bayangan</button>
+    </div>
+    <h3>Stiker / bentuk</h3>
+    <div class="sticker-row" id="stickerRow">
+      <button type="button" data-sticker="lingkaran" aria-label="Tambah lingkaran"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#ffc46b"/></svg></button>
+      <button type="button" data-sticker="kotak" aria-label="Tambah kotak"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="#19d3c5"/></svg></button>
+      <button type="button" data-sticker="garis" aria-label="Tambah garis"><svg viewBox="0 0 24 24"><rect x="3" y="10.5" width="18" height="3" rx="1.5" fill="#ff4d7e"/></svg></button>
+      <button type="button" data-sticker="bintang" aria-label="Tambah bintang"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2-5.6-3.2-5.6 3.2 1.3-6.2L3 9.5l6.3-.7z" fill="#ffc46b"/></svg></button>
+      <button type="button" data-sticker="hati" aria-label="Tambah hati"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19 15.4 12 20 12 20z" fill="#ff4d7e"/></svg></button>
+    </div>
+    <div class="field" style="margin-top:12px"><div class="lab"><span>Ukuran stiker terpilih</span><span class="val" id="stickerSizeVal">18%</span></div>
+      <input type="range" id="stickerSize" min="6" max="60" step="1" value="18" aria-label="Ukuran stiker"></div>
+    <div class="btnrow" style="margin-bottom:16px">
+      <button type="button" id="stickerColorBtn">Ganti warna</button>
+      <button type="button" id="stickerDelBtn">Hapus stiker</button>
+    </div>
+    <h3>Export</h3>
+    <div class="field"><label for="imgFormat" style="display:block;font-weight:700;font-size:.88rem;margin-bottom:5px">Format</label>
+      <select id="imgFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select></div>
+    <button type="button" class="primary" id="imgExportBtn2" style="width:100%;padding:14px;border-radius:15px">Export gambar</button>
+    <button type="button" id="imgCover3000Btn" style="width:100%;padding:13px;border-radius:15px;margin-top:9px">Export cover 3000&times;3000</button>
+    <p class="hint" id="imgExportStatus" aria-live="polite"></p>
+  </section>
+
+  <section class="panel-sec" id="panelVideo">
+    <h2>Video <span class="pro-badge">PRO LOKAL</span></h2>
+    <details class="pro-sec" open>
+      <summary>Caption otomatis &amp; SRT</summary>
+      <div class="pro-body">
+        <div class="btnrow" style="margin-top:0">
+          <button type="button" class="primary" id="capRecBtn">Rekam suara jadi caption</button>
+          <button type="button" id="capAddBtn">+ Baris manual</button>
+        </div>
+        <div class="btnrow">
+          <button type="button" id="srtImportBtn">Import SRT</button>
+          <button type="button" id="srtExportBtn">Export SRT</button>
+          <button type="button" id="capClearBtn">Hapus semua</button>
+        </div>
+        <input type="file" id="srtInput" accept=".srt,text/plain" hidden>
+        <p class="hint" id="capStatus" aria-live="polite">Caption tampil di video &amp; ikut export.</p>
+        <div id="capList" style="margin-top:10px"></div>
+      </div>
+    </details>
+    <details class="pro-sec">
+      <summary>Warna, efek &amp; transisi</summary>
+      <div class="pro-body">
+        <div class="btnrow" style="margin-top:0">
+          <button type="button" class="primary" id="vidAutoColorBtn">Warna otomatis</button>
+        </div>
+        <div class="preset-grid" style="margin-bottom:12px">
+          <button type="button" data-vfilter="normal">Normal</button>
+          <button type="button" data-vfilter="sinema">Sinema</button>
+          <button type="button" data-vfilter="tealorange">Teal-Orange</button>
+          <button type="button" data-vfilter="hangat">Hangat</button>
+          <button type="button" data-vfilter="dingin">Dingin</button>
+          <button type="button" data-vfilter="mono">Mono</button>
+        </div>
+        <div class="field"><label for="vidEffect" style="display:block;font-weight:700;font-size:.88rem;margin-bottom:5px">Efek visual</label>
+          <select id="vidEffect"><option value="none">Tanpa efek</option><option value="vignette">Vignette</option><option value="grain">Grain film</option><option value="glow">Glow lembut</option><option value="letterbox">Bar sinema</option></select></div>
+        <div class="two">
+          <div class="field"><label for="vidTransIn" style="display:block;font-weight:700;font-size:.88rem;margin-bottom:5px">Transisi awal</label>
+            <select id="vidTransIn"><option value="none">Tanpa</option><option value="fade">Fade</option><option value="zoom">Zoom</option><option value="geser">Geser</option></select></div>
+          <div class="field"><label for="vidTransOut" style="display:block;font-weight:700;font-size:.88rem;margin-bottom:5px">Transisi akhir</label>
+            <select id="vidTransOut"><option value="none">Tanpa</option><option value="fade">Fade</option><option value="zoom">Zoom</option><option value="geser">Geser</option></select></div>
+        </div>
+        <div class="field"><label for="vidTextAnim" style="display:block;font-weight:700;font-size:.88rem;margin-bottom:5px">Animasi teks</label>
+          <select id="vidTextAnim"><option value="none">Tanpa</option><option value="muncul">Muncul</option><option value="geser">Geser</option><option value="zoom">Zoom</option><option value="ketik">Ketik</option></select></div>
+        <div class="field"><div class="lab"><span>Tajam / halus</span><span class="val" id="vidSharpVal">0</span></div>
+          <input type="range" id="vidSharp" min="-50" max="100" step="5" value="0" aria-label="Tajam halus video">
+          <p class="hint">Penajaman &amp; peredam noise ringan, bukan AI upscaler.</p></div>
+      </div>
+    </details>
+    <details class="pro-sec">
+      <summary>Hapus latar &amp; ikuti gerak</summary>
+      <div class="pro-body">
+        <p class="hint" style="margin-top:0">Hapus latar: terbaik untuk green screen / latar polos.</p>
+        <div class="two">
+          <div class="field"><label for="vidBgColor" style="display:block;font-weight:700;font-size:.88rem;margin-bottom:5px">Warna latar</label>
+            <input type="color" id="vidBgColor" value="#00b140"></div>
+          <div class="field"><label for="vidBgMode" style="display:block;font-weight:700;font-size:.88rem;margin-bottom:5px">Ganti dengan</label>
+            <select id="vidBgMode"><option value="gradasi">Gradasi</option><option value="warna">Warna brand</option><option value="blur">Blur</option><option value="hitam">Hitam</option></select></div>
+        </div>
+        <div class="field"><div class="lab"><span>Toleransi</span><span class="val" id="vidBgTolVal">70</span></div>
+          <input type="range" id="vidBgTol" min="20" max="180" step="2" value="70" aria-label="Toleransi hapus latar video"></div>
+        <div class="btnrow"><button type="button" id="vidBgBtn" aria-pressed="false">Hapus latar video</button></div>
+        <h3 style="margin-top:16px">Ikuti gerak (manual)</h3>
+        <p class="hint" style="margin-top:0">Zoom &amp; geser dari titik awal ke akhir potongan.</p>
+        <div class="field"><div class="lab"><span>Zoom awal</span><span class="val" id="kfZoomAVal">100%</span></div>
+          <input type="range" id="kfZoomA" min="100" max="220" step="5" value="100" aria-label="Zoom awal"></div>
+        <div class="field"><div class="lab"><span>Zoom akhir</span><span class="val" id="kfZoomBVal">100%</span></div>
+          <input type="range" id="kfZoomB" min="100" max="220" step="5" value="100" aria-label="Zoom akhir"></div>
+        <div class="two">
+          <div class="field"><div class="lab"><span>Geser X awal</span></div>
+            <input type="range" id="kfXA" min="-40" max="40" step="2" value="0" aria-label="Geser X awal"></div>
+          <div class="field"><div class="lab"><span>Geser X akhir</span></div>
+            <input type="range" id="kfXB" min="-40" max="40" step="2" value="0" aria-label="Geser X akhir"></div>
+        </div>
+        <div class="two">
+          <div class="field"><div class="lab"><span>Geser Y awal</span></div>
+            <input type="range" id="kfYA" min="-40" max="40" step="2" value="0" aria-label="Geser Y awal"></div>
+          <div class="field"><div class="lab"><span>Geser Y akhir</span></div>
+            <input type="range" id="kfYB" min="-40" max="40" step="2" value="0" aria-label="Geser Y akhir"></div>
+        </div>
+      </div>
+    </details>
+    <details class="pro-sec">
+      <summary>Bersih suara</summary>
+      <div class="pro-body">
+        <div class="field"><div class="lab"><span>Noise gate</span><span class="val" id="gateVal">Mati</span></div>
+          <input type="range" id="vidGate" min="0" max="100" step="5" value="0" aria-label="Noise gate">
+          <p class="hint">Suara pelan di bawah ambang diredam saat putar &amp; export.</p></div>
+        <div class="btnrow">
+          <button type="button" id="vidNormalizeBtn" aria-pressed="false">Normalisasi suara</button>
+          <button type="button" id="vidVocalBtn">Kurangi vokal (Musik)</button>
+        </div>
+        <p class="hint" id="vidCleanStatus" aria-live="polite"></p>
+      </div>
+    </details>
+    <h3>Rasio</h3>
+    <div class="ratio-row" id="vidRatios" style="margin-bottom:12px">
+      <button type="button" data-vratio="9:16" aria-pressed="true">9:16</button>
+      <button type="button" data-vratio="1:1" aria-pressed="false">1:1</button>
+      <button type="button" data-vratio="16:9" aria-pressed="false">16:9</button>
+    </div>
+    <div class="field"><label for="vidFit" style="display:block;font-weight:700;font-size:.88rem;margin-bottom:5px">Isi bingkai</label>
+      <select id="vidFit"><option value="crop">Crop penuh</option><option value="blur">Fit + latar blur</option></select></div>
+    <h3>Potong</h3>
+    <p class="hint" style="margin:0 0 10px">Langsung di timeline: seret, atau tekan Potong lalu klik awal&ndash;akhir. Slider ini tetap sinkron.</p>
+    <div class="trimnums">
+      <div class="field"><label for="vidStartNum">Mulai (dtk)</label><input type="number" id="vidStartNum" min="0" step="0.1" value="0"></div>
+      <div class="field"><label for="vidEndNum">Selesai (dtk)</label><input type="number" id="vidEndNum" min="0" step="0.1" value="0"></div>
+    </div>
+    <div class="field"><div class="lab"><span>Awal</span><span class="val" id="vidStartVal">0:00</span></div>
+      <input type="range" id="vidStart" min="0" max="100" step="0.1" value="0" aria-label="Awal video"></div>
+    <div class="field"><div class="lab"><span>Akhir</span><span class="val" id="vidEndVal">0:00</span></div>
+      <input type="range" id="vidEnd" min="0" max="100" step="0.1" value="100" aria-label="Akhir video"></div>
+    <div class="two">
+      <div class="field"><label for="vidSpeed" style="display:block;font-weight:700;font-size:.88rem;margin-bottom:5px">Kecepatan</label>
+        <select id="vidSpeed"><option value="0.5">0,5&times;</option><option value="0.75">0,75&times;</option><option value="1" selected>1&times;</option><option value="1.25">1,25&times;</option><option value="1.5">1,5&times;</option><option value="2">2&times;</option></select></div>
+      <div class="field"><span class="lab" style="font-weight:700;font-size:.88rem">Suara video</span>
+        <div class="btnrow" style="margin-top:4px"><button type="button" id="vidMuteBtn" aria-pressed="false">Mute</button></div></div>
+    </div>
+    <div class="field"><div class="lab"><span>Volume video</span><span class="val" id="vidVolVal">100%</span></div>
+      <input type="range" id="vidVol" min="0" max="100" step="5" value="100" aria-label="Volume video"></div>
+    <h3>Filter</h3>
+    <div class="field"><div class="lab"><span>Cerah</span><span class="val" id="vBrightVal">100%</span></div>
+      <input type="range" id="vBright" min="40" max="180" step="2" value="100" aria-label="Kecerahan video"></div>
+    <div class="field"><div class="lab"><span>Kontras</span><span class="val" id="vContrastVal">100%</span></div>
+      <input type="range" id="vContrast" min="40" max="180" step="2" value="100" aria-label="Kontras video"></div>
+    <div class="field"><div class="lab"><span>Warna</span><span class="val" id="vSaturateVal">100%</span></div>
+      <input type="range" id="vSaturate" min="0" max="220" step="2" value="100" aria-label="Saturasi video"></div>
+    <h3>Teks &amp; subtitle</h3>
+    <div class="formgrid">
+      <div class="field"><label for="vidText">Teks overlay</label><input type="text" id="vidText" placeholder="Judul video…"></div>
+      <div class="field"><label for="vidSub">Subtitle</label><input type="text" id="vidSub" placeholder="Baris subtitle…"></div>
+      <div class="two">
+        <div class="field"><label for="vidSubStart">Subtitle mulai (dtk)</label><input type="number" id="vidSubStart" min="0" step="0.5" value="0"></div>
+        <div class="field"><label for="vidSubEnd">Subtitle selesai (dtk)</label><input type="number" id="vidSubEnd" min="0" step="0.5" value="5"></div>
+      </div>
+    </div>
+    <h3 style="margin-top:18px">Musik latar</h3>
+    <div class="btnrow" style="margin-bottom:10px">
+      <button type="button" id="vidMusicFileBtn">File audio</button>
+      <button type="button" id="vidMusicFromSongBtn">Pakai lagu Musik</button>
+      <button type="button" id="vidMusicOffBtn">Tanpa musik</button>
+    </div>
+    <input type="file" id="vidMusicInput" accept="audio/*" hidden>
+    <p class="hint" id="vidMusicStatus" aria-live="polite">Belum ada musik latar.</p>
+    <div class="field"><div class="lab"><span>Volume musik</span><span class="val" id="vidMusicVolVal">60%</span></div>
+      <input type="range" id="vidMusicVol" min="0" max="100" step="5" value="60" aria-label="Volume musik latar"></div>
+    <h3>Export bersih</h3>
+    <div class="field"><label for="vidRes" style="display:block;font-weight:700;font-size:.88rem;margin-bottom:5px">Resolusi</label>
+      <select id="vidRes"><option value="720">720p</option><option value="1080" selected>1080p</option></select></div>
+    <button type="button" class="primary" id="vidExportBtn2" style="width:100%;padding:14px;border-radius:15px">Export WebM tanpa watermark</button>
+    <p class="hint">Render real-time sesuai durasi potongan. Tetap di halaman ini saat render.</p>
+  </section>
+
+  <section class="panel-sec" id="panelInfo">
+    <h2><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Info</h2>
+    <p class="muted small">Potong, atur nada, efek, lalu ekspor WAV. Semua diproses di perangkat ini.</p>
+    <div class="btnrow" style="margin-bottom:16px">
+      <button type="button" class="primary" id="heroUpload">Pilih file</button>
+      <button type="button" id="heroDemo">Demo</button>
+    </div>
+    <p class="muted small">Proyek &amp; audio tersimpan di browser ini. Export JSON untuk cadangan pengaturan.</p>
+    <h3>Fitur Pro lokal</h3>
+    <p class="muted small">Template, hapus latar, ubah ukuran, tulis cepat, Brand Kit, jadwal, caption, efek &amp; export bersih jalan di perangkat ini. Aset premium berlisensi, AI cloud, kolaborasi real-time, cloud storage, dan pembayaran Pro: tahap berikutnya.</p>
+    <h3>Kolaborasi</h3>
+    <p class="muted small">Bagikan file proyek JSON dari panel Proyek, lalu temanmu import di MixOn-nya. Belum real-time.</p>
+    <div class="btnrow"><button type="button" id="infoProjectBtn">Buka Proyek</button></div>
+  </section>
+</aside>
+</div>
+
+<footer class="transport">
+  <div class="group">
+    <button type="button" class="tbtn hide-m" id="backBtn" aria-label="Mundur 10 detik"><svg class="ic" viewBox="0 0 24 24"><path d="M11 5 5 12l6 7M19 5l-6 7 6 7"/></svg></button>
+    <button type="button" id="playBtn" aria-label="Putar / jeda"></button>
+    <button type="button" class="tbtn hide-m" id="fwdBtn" aria-label="Maju 10 detik"><svg class="ic" viewBox="0 0 24 24"><path d="m13 5 6 7-6 7M5 5l6 7-6 7"/></svg></button>
+    <button type="button" class="tbtn" id="stopBtn" aria-label="Berhenti"><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+  </div>
+  <input type="range" id="seekRange" min="0" max="1000" value="0" aria-label="Posisi putar">
+  <button type="button" id="loopBtn" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg><span class="hide-m">Loop</span></button>
+  <div class="meterwrap">
+    <div class="meter"><div id="meterFill"></div></div>
+    <div class="meterlabel" id="meterLabel">&ndash;</div>
+  </div>
+</footer>
+
+<nav class="bottomnav" aria-label="Navigasi aplikasi">
+  <button type="button" data-nav="mode"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Mode</button>
+  <button type="button" data-nav="susun"><svg class="ic" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Susun</button>
+  <button type="button" data-nav="alat"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>Alat</button>
+  <button type="button" data-nav="properti"><svg class="ic" viewBox="0 0 24 24"><path d="M4 14v-3M4 20v-2M12 20v-8M12 8V4M20 20v-5M20 11V4"/></svg>Properti</button>
+  <button type="button" data-nav="rilis"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Rilis</button>
+</nav>
+</div>
+<script src="js/01-core.js"></script>
+<script src="js/02-audio-loader.js"></script>
+<script src="js/03-export-wav.js"></script>
+<script src="js/04-ui-panels.js"></script>
+<script src="js/05-arrangement.js"></script>
+<script src="js/06-workspace-tools.js"></script>
+<script src="js/07-bpm-key-analysis.js"></script>
+<script src="js/08-image-editor.js"></script>
+<script src="js/09-video-editor.js"></script>
+<script src="js/10-genre-presets.js"></script>
+<script src="js/11-pro-image-brand.js"></script>
+<script src="js/12-pro-video-caption.js"></script>
+<script src="js/13-image-crop.js"></script>
+<script src="js/14-direct-cut.js"></script>
+</body>
+</html>
