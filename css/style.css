@@ -1,4 +1,4 @@
-﻿:root{
+:root{
 --bg:#070812;--bg2:#0d0f22;--panel:rgba(24,26,48,.72);--panel2:rgba(255,255,255,.055);--panel3:#171936;
 --ink:#f2f3ff;--muted:#a7aad0;--faint:#7478a8;--line:rgba(255,255,255,.09);
 --violet:#7c5cff;--blue:#3d8bff;--teal:#19d3c5;--mint:#2ee6a8;--pink:#ff4d7e;
@@ -27,7 +27,7 @@ h2{font-size:1.02rem;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
 h3{font-size:.92rem;margin:0 0 6px;font-weight:800}
 p{margin:0 0 10px}.muted{color:var(--muted)}.small{font-size:.86rem}.hint{font-size:.82rem;color:var(--muted);margin-top:4px}
 /* ===== app shell ===== */
-.app{display:grid;grid-template-rows:58px auto 1fr 98px;height:100dvh}
+.app{display:grid;grid-template-rows:58px auto 1fr 98px;grid-template-columns:minmax(0,1fr);height:100dvh;width:100%;max-width:100vw;overflow-x:hidden}
 .modebar{display:flex;align-items:center;gap:12px;padding:8px 16px;background:rgba(13,14,34,.55);border-bottom:1px solid var(--line);z-index:29}
 .segmented{display:flex;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;margin:0 auto}
 .segmented button{border:none;background:transparent;border-radius:999px;min-height:38px;padding:7px 22px;color:var(--muted)}
@@ -360,27 +360,28 @@ input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-rad
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* ===== tablet & mobile responsive layout ===== */
 @media (max-width:900px){
- .app{grid-template-rows:54px auto 1fr 108px 60px}
- .modebar{padding:7px 10px;gap:8px}
+ .app{grid-template-rows:54px auto minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr);width:100%;max-width:100vw;overflow-x:hidden}
+ .modebar{padding:7px 10px;gap:8px;min-width:0;max-width:100%;overflow-x:auto}
  .segmented button{padding:7px 16px;min-height:36px}
  .prolabel{display:none}
- .stage-alt{padding:12px;gap:10px}
+ .stage-alt{padding:12px;gap:10px;min-width:0}
  .canvas-stage{min-height:300px;padding:10px;border-radius:18px}
- body[data-appmode="gambar"] .app,body[data-appmode="video"] .app{grid-template-rows:54px auto 1fr 0 0}
+ body[data-appmode="gambar"] .app,body[data-appmode="video"] .app{grid-template-rows:54px auto minmax(0,1fr) 0 0}
  body[data-appmode="gambar"] .bottomnav,body[data-appmode="video"] .bottomnav{display:none}
- body[data-appmode="gambar"] .main,body[data-appmode="video"] .main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
+ body[data-appmode="gambar"] .main,body[data-appmode="video"] .main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
  .logo small,.saved,.logo>span:last-child{display:none}
  .logo{display:none}
- #projectName{max-width:none;min-width:60px;font-size:.86rem;text-align:left;padding:6px 8px}
- #topExport{padding:8px 12px;font-size:.85rem}
- .topbar{gap:6px;padding:0 8px}
+ .project{min-width:0;justify-content:flex-start}
+ #projectName{max-width:none;min-width:0;width:100%;font-size:.86rem;text-align:left;padding:6px 8px}
+ #topExport{padding:8px 12px;font-size:.84rem;min-height:36px;flex:0 0 auto}
+ .topbar{gap:6px;padding:0 8px;min-width:0;max-width:100%;overflow:hidden}
  .topbtn{width:34px;height:34px;padding:6px}
- #projectBtn{padding:7px 9px}
+ #projectBtn{padding:7px 9px;min-height:36px}
  #projectBtn .hide-m{display:none}
- .main{grid-template-columns:68px minmax(0,1fr)}
+ .main{grid-template-columns:68px minmax(0,1fr);min-width:0;max-width:100%}
  .rail{display:flex;padding:10px 6px}
  .rail button{min-height:52px;padding:8px 2px;font-size:.64rem}
- .stage{padding:12px;gap:10px}
+ .stage{padding:12px;gap:10px;min-width:0}
  #modeDesc{display:none}
  #modeTitle{font-size:1.1rem}
  .canvas{flex:none;min-height:0;padding:13px;border-radius:18px}
@@ -390,20 +391,24 @@ input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-rad
  .panel{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:72dvh;z-index:50;border-left:none;border-top:1px solid rgba(255,255,255,.16);border-radius:24px 24px 0 0;box-shadow:0 -18px 50px rgba(0,0,0,.6);transform:translateY(105%);transition:transform .28s ease;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
  .panel.open{transform:none}
  .panel::before{content:"";display:block;width:44px;height:5px;border-radius:99px;background:rgba(255,255,255,.3);margin:10px auto 2px}
- .transport{gap:2px 7px;padding:6px 12px}
- #playBtn{width:54px;height:54px}
- .tbtn{width:42px;height:42px}
+ .transport{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px 8px;padding:8px 12px;min-width:0;max-width:100%}
+ #seekRange{width:100%;min-width:0}
+ #playBtn{width:50px;height:50px}
+ .tbtn{width:40px;height:40px}
  .transport .hide-m{display:none}
  .meterwrap{display:none}
- .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);background:rgba(13,14,34,.94);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));z-index:60}
- .bottomnav button{flex-direction:column;gap:3px;background:transparent;border:none;border-radius:0;font-size:.68rem;color:var(--muted);min-height:56px}
+ .bottomnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:100%;background:rgba(13,14,34,.96);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));z-index:60}
+ .bottomnav button{flex-direction:column;gap:3px;background:transparent;border:none;border-radius:0;font-size:.66rem;color:var(--muted);min-height:54px;min-width:0;padding:4px 2px;white-space:nowrap}
+ .bottomnav button svg{width:19px;height:19px}
  .bottomnav button.active{color:#fff}
  .bottomnav button.active svg{stroke:var(--teal)}
  .mode-sheet{display:none;gap:8px;flex-wrap:wrap}
  .mode-sheet.show{display:flex}
 }
 @media (max-width:640px){
- .main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ #undoBtn,#redoBtn,.auth-user-pill{display:none}
+ #authLogoutBtn{min-height:34px!important;padding:5px 9px!important;font-size:.76rem!important}
+ .main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
  .rail{flex-direction:row;overflow-x:auto;overflow-y:hidden;border-right:none;border-bottom:1px solid var(--line);padding:6px 8px;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  .rail::-webkit-scrollbar{display:none}
  .rail .sep,.rail .spacer{display:none}
