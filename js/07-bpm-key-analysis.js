@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 /* ----- analisis BPM & nada ----- */
 var detected={bpm:null,key:null};
 function monoRegion(){

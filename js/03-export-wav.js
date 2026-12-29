@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 /* ---------- ekspor WAV ---------- */
 function wavBlob(buffer,scale,meta){
   var ch=2, sr=buffer.sampleRate, frames=buffer.length;

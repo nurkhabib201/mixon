@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 /* ===== potong langsung: klik awal-akhir ATAU seret (musik & video) ===== */
 function fmtCut(t){
   t=Math.max(0,t||0);

@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 /* ===== aransemen: susun bagian + drum/bass/chord + layer ===== */
 var DEGREES={I:{off:0,min:false},ii:{off:2,min:true},iii:{off:4,min:true},
   IV:{off:5,min:false},V:{off:7,min:false},vi:{off:9,min:true},bVII:{off:10,min:false}};

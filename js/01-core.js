@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 var $ = function(id){ return document.getElementById(id); };
 function escapeHtml(s){
   return String(s).replace(/[&<>"']/g,function(c){

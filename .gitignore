@@ -1,5 +1,7 @@
 node_modules/
 www/
+uploads/*
+!uploads/.htaccess
 .DS_Store
 *.log
 
