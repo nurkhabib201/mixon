@@ -358,9 +358,9 @@ input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-rad
 .sched-item .grow{flex:1;min-width:0;overflow-wrap:anywhere}
 .sched-item small{display:block;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-/* ===== mobile app layout ===== */
+/* ===== tablet & mobile responsive layout ===== */
 @media (max-width:900px){
- .app{grid-template-rows:54px auto 1fr 112px 62px}
+ .app{grid-template-rows:54px auto 1fr 108px 60px}
  .modebar{padding:7px 10px;gap:8px}
  .segmented button{padding:7px 16px;min-height:36px}
  .prolabel{display:none}
@@ -368,18 +368,18 @@ input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-rad
  .canvas-stage{min-height:300px;padding:10px;border-radius:18px}
  body[data-appmode="gambar"] .app,body[data-appmode="video"] .app{grid-template-rows:54px auto 1fr 0 0}
  body[data-appmode="gambar"] .bottomnav,body[data-appmode="video"] .bottomnav{display:none}
- body[data-appmode="gambar"] .main,body[data-appmode="video"] .main{grid-template-columns:1fr}
+ body[data-appmode="gambar"] .main,body[data-appmode="video"] .main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
  .logo small,.saved,.logo>span:last-child{display:none}
  .logo{display:none}
- .logo{font-size:.92rem}
- #projectName{max-width:none;font-size:.9rem;text-align:left}
- #topExport{padding:9px 14px}
- .topbar{gap:7px;padding:0 10px}
- .topbtn{width:36px;height:36px}
- #projectBtn{padding:8px 10px}
+ #projectName{max-width:none;min-width:60px;font-size:.86rem;text-align:left;padding:6px 8px}
+ #topExport{padding:8px 12px;font-size:.85rem}
+ .topbar{gap:6px;padding:0 8px}
+ .topbtn{width:34px;height:34px;padding:6px}
+ #projectBtn{padding:7px 9px}
  #projectBtn .hide-m{display:none}
- .main{grid-template-columns:1fr}
- .rail{display:none}
+ .main{grid-template-columns:68px minmax(0,1fr)}
+ .rail{display:flex;padding:10px 6px}
+ .rail button{min-height:52px;padding:8px 2px;font-size:.64rem}
  .stage{padding:12px;gap:10px}
  #modeDesc{display:none}
  #modeTitle{font-size:1.1rem}
@@ -401,4 +401,12 @@ input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-rad
  .bottomnav button.active svg{stroke:var(--teal)}
  .mode-sheet{display:none;gap:8px;flex-wrap:wrap}
  .mode-sheet.show{display:flex}
+}
+@media (max-width:640px){
+ .main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ .rail{flex-direction:row;overflow-x:auto;overflow-y:hidden;border-right:none;border-bottom:1px solid var(--line);padding:6px 8px;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .rail::-webkit-scrollbar{display:none}
+ .rail .sep,.rail .spacer{display:none}
+ .rail button{flex:0 0 auto;min-width:58px;min-height:46px;padding:6px 8px;font-size:.66rem;gap:3px}
+ .rail button svg{width:19px;height:19px}
 }
