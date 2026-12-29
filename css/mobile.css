@@ -28,7 +28,7 @@
  .rail button svg{width:18px;height:18px}
  .rail button[aria-selected="true"],.rail button.active{background:#2a2a2f;border-color:#3f3f46;color:#fff;box-shadow:none}
  .rail button[aria-selected="true"] svg,.rail button.active svg{stroke:var(--pink)}
- .panel{background:#17171a;border-top:1px solid var(--line);border-radius:20px 20px 0 0;bottom:calc(68px + env(safe-area-inset-bottom,0px));max-height:72dvh;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+ .panel{background:#17171a;border-top:1px solid var(--line);border-radius:20px 20px 0 0;bottom:calc(68px + env(safe-area-inset-bottom,0px));max-height:72dvh;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:104px}
  .panel-sec{padding:12px}
  .panel-sec>h2{font-size:1.05rem;margin:0 0 8px}
  .pro-sec,.mini,.proj-item,.arr-item,.cover-row,.so-summary,.verdict,.warnbox{border-radius:16px;background:#202024;padding:10px}
@@ -37,11 +37,11 @@
  label{font-size:.78rem}
  .preset-grid,.tpl-grid,.genre-grid{gap:6px}
  .preset-grid button,.tpl-grid button,.genre-grid button{border-radius:14px;background:#232327;min-height:42px;padding:8px}
- .transport{position:fixed;left:10px;right:10px;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:55;border:1px solid var(--line);border-radius:20px;background:rgba(27,27,30,.96);padding:6px 10px;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+ .transport{position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:55;border:1px solid var(--line);border-radius:18px;background:rgba(27,27,30,.96);padding:4px 10px;box-shadow:0 12px 32px rgba(0,0,0,.55)}
  .transport button{min-height:40px;min-width:40px}
  body[data-appmode="gambar"] .transport,body[data-appmode="video"] .transport{display:none}
- .stage{padding-bottom:150px}
- body[data-appmode="gambar"] .stage-alt,body[data-appmode="video"] .stage-alt{padding-bottom:92px}
+ .stage{padding-bottom:calc(226px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:226px}
+ body[data-appmode="gambar"] .stage-alt,body[data-appmode="video"] .stage-alt{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
  .bottomnav{display:grid!important;position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:60;width:auto;background:rgba(28,28,31,.97);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 14px 36px rgba(0,0,0,.6)}
  .bottomnav button{border-radius:999px;min-height:48px;font-size:.62rem;color:var(--muted);padding:4px 2px}
  .bottomnav button svg{width:19px;height:19px}
