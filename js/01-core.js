@@ -386,7 +386,7 @@ function stopNodes(){
   }
 }
 function playAt(offset){
-  if(!state.buffer){ setStatus("Pilih file atau demo dulu.",true); return; }
+  if(!state.buffer){ setStatus("Pilih file audio dulu.",true); return; }
   var ctx=ensureCtx(), s=settings();
   offset=clamp(offset,s.trimStart,Math.max(s.trimStart,s.trimEnd-0.05));
   stopNodes();

@@ -664,7 +664,7 @@ function bindTrackCtl(name,cap){
 /* ----- kejadian aransemen ----- */
 function bindArrangement(){
   $("addClipBtn").addEventListener("click",function(){
-    if(!state.buffer){setStatus("Pilih file atau demo dulu.",true);return;}
+    if(!state.buffer){setStatus("Pilih file audio dulu.",true);return;}
     var s=settings(), label=$("clipLabel").value;
     if(label==="Bagian") label="Bagian "+(arr.clips.length+1);
     arr.clips.push({label:label,start:s.trimStart,end:s.trimEnd,buffer:state.buffer});
@@ -672,7 +672,7 @@ function bindArrangement(){
     setStatus("Bagian ditambah: "+label+" ("+fmtTime(s.trimEnd-s.trimStart)+").");
   });
   $("split4Btn").addEventListener("click",function(){
-    if(!state.buffer){setStatus("Pilih file atau demo dulu.",true);return;}
+    if(!state.buffer){setStatus("Pilih file audio dulu.",true);return;}
     var dur=state.buffer.duration, labels=["Intro","Verse","Chorus","Outro"];
     arr.clips=labels.map(function(label,i){
       return {label:label,start:dur*i/4,end:dur*(i+1)/4,buffer:state.buffer};

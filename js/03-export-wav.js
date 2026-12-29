@@ -46,7 +46,7 @@ function download(blob,name){
   setTimeout(function(){URL.revokeObjectURL(url);},4000);
 }
 function exportWav(){
-  if(!state.buffer){ $("exportResult").textContent="Pilih file atau demo dulu."; return; }
+  if(!state.buffer){ $("exportResult").textContent="Pilih file audio dulu."; return; }
   var btn=$("exportBtn"); btn.disabled=true; btn.textContent="Memproses\u2026";
   $("exportResult").textContent="Merender audio\u2026";
   var prog=$("exportProgress"), fill=$("exportFill");
@@ -439,10 +439,6 @@ function bindEvents(){
   $("heroUpload").addEventListener("click",function(){
     $("studio").scrollIntoView({behavior:"smooth"}); $("fileInput").click();
   });
-  $("heroDemo").addEventListener("click",function(){
-    makeDemo(); $("studio").scrollIntoView({behavior:"smooth"});
-  });
-  $("demoBtn").addEventListener("click",makeDemo);
   $("recordBtn").addEventListener("click",toggleRecord);
   $("mergeBtn").addEventListener("click",function(){$("mergeInput").click();});
   $("fileInput").addEventListener("change",function(){ loadFile(this.files[0]); this.value=""; });

@@ -111,7 +111,7 @@ var musicCut=makeCut({
   hintEl:$("musicCutHint"),
   defaultHint:"Seret di gelombang, atau tekan Potong lalu klik awal\u2013akhir.",
   ready:function(){ return !!state.buffer; },
-  notReady:function(){ setStatus("Pilih file atau demo dulu.",true); },
+  notReady:function(){ setStatus("Pilih file audio dulu.",true); },
   msg:function(m){ setStatus(m,true); },
   seek:function(t){
     var s=settings();
@@ -192,7 +192,7 @@ function musicDelete(){
   cutHistory();
 }
 function musicSplit(){
-  if(!state.buffer){ setStatus("Pilih file atau demo dulu.",true); return; }
+  if(!state.buffer){ setStatus("Pilih file audio dulu.",true); return; }
   var s=settings();
   var pos=state.playing?currentPos():state.currentOffset;
   musicCut.clear(true);

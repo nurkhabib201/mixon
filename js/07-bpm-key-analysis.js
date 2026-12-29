@@ -91,7 +91,7 @@ function detectKey(mono){
 }
 var KEY_NAMES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 function runDetect(){
-  if(!state.buffer){$("analyzeStatus").textContent="Pilih file atau demo dulu.";return;}
+  if(!state.buffer){$("analyzeStatus").textContent="Pilih file audio dulu.";return;}
   $("analyzeStatus").textContent="Menganalisis\u2026";
   setTimeout(function(){
     var mono=monoRegion();
